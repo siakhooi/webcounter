@@ -28,11 +28,11 @@ const mockLogger = {
 jest.unstable_mockModule("firebase-functions/logger", () => mockLogger);
 
 // Mock Firestore
-const mockUpdate = jest.fn<any>();
-const mockSet = jest.fn<any>();
-const mockGet = jest.fn<any>();
-const mockDoc = jest.fn<any>();
-const mockCollection = jest.fn<any>();
+const mockUpdate: jest.Mock = jest.fn();
+const mockSet: jest.Mock = jest.fn();
+const mockGet: jest.Mock = jest.fn();
+const mockDoc: jest.Mock = jest.fn();
+const mockCollection: jest.Mock = jest.fn();
 
 class MockFirestore {
 
@@ -56,7 +56,11 @@ jest.unstable_mockModule("firebase-admin/firestore", () => ({
 }));
 
 // Mock firebase-functions/v2/firestore
-const mockOnDocumentCreated = jest.fn((path: string, handler: any) => handler);
+type GenerateStatisticsHandler = (event: MockEvent) => Promise<void>;
+
+const mockOnDocumentCreated = jest.fn(
+  (_path: string, handler: GenerateStatisticsHandler) => handler
+);
 
 jest.unstable_mockModule("firebase-functions/v2/firestore", () => ({
   onDocumentCreated: mockOnDocumentCreated,
@@ -100,8 +104,18 @@ function createExistingDocMockGetResponse(counter: string, count: number) {
   };
 }
 
+interface CounterWritePayload {
+  counter?: string;
+  key?: string;
+  count?: number;
+  createdAt?: number;
+  modifiedAt?: number;
+  createdBy?: string;
+  modifiedBy?: string;
+}
+
 describe("generate-statistics", () => {
-  let generateStatistics: any;
+  let generateStatistics: GenerateStatisticsHandler;
 
   beforeEach(async () => {
     // Reset all mocks
@@ -372,7 +386,7 @@ describe("generate-statistics", () => {
       await generateStatistics(mockEvent);
 
       // Check that set was called with the correct key values
-      const setCalls = mockSet.mock.calls as Array<[any]>;
+      const setCalls = mockSet.mock.calls as Array<[CounterWritePayload]>;
       const keys = setCalls.map((call) => call[0].key);
 
       expect(keys).toContain("2024");
@@ -399,7 +413,7 @@ describe("generate-statistics", () => {
       );
 
       // Verify timestamps are within reasonable range
-      const setCalls = mockSet.mock.calls as Array<[any]>;
+      const setCalls = mockSet.mock.calls as Array<[CounterWritePayload]>;
       setCalls.forEach((call) => {
         expect(call[0].createdAt).toBeGreaterThanOrEqual(beforeExecution);
         expect(call[0].createdAt).toBeLessThanOrEqual(afterExecution);
@@ -426,7 +440,7 @@ describe("generate-statistics", () => {
       );
 
       // Verify timestamps are within reasonable range
-      const updateCalls = mockUpdate.mock.calls as Array<[any]>;
+      const updateCalls = mockUpdate.mock.calls as Array<[CounterWritePayload]>;
       updateCalls.forEach((call) => {
         expect(call[0].modifiedAt).toBeGreaterThanOrEqual(beforeExecution);
         expect(call[0].modifiedAt).toBeLessThanOrEqual(afterExecution);

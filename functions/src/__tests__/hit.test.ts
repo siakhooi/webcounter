@@ -4,15 +4,15 @@ import type {Request} from "firebase-functions/v2/https";
 // Setup mocks for all external dependencies
 const mockInfo = jest.fn();
 const mockValidateParameters = jest.fn();
-const mockGetOutput: any = jest.fn();
-const mockGeteTag: any = jest.fn();
-const mockGetContentType: any = jest.fn();
-const mockCreateLog: any = jest.fn();
+const mockGetOutput: jest.Mock = jest.fn();
+const mockGeteTag: jest.Mock = jest.fn();
+const mockGetContentType: jest.Mock = jest.fn();
+const mockCreateLog: jest.Mock = jest.fn();
 
-const mockGet: any = jest.fn();
-const mockSet: any = jest.fn();
-const mockUpdate: any = jest.fn();
-const mockAdd: any = jest.fn();
+const mockGet: jest.Mock = jest.fn();
+const mockSet: jest.Mock = jest.fn();
+const mockUpdate: jest.Mock = jest.fn();
+const mockAdd: jest.Mock = jest.fn();
 const mockDoc = jest.fn(() => ({
   get: mockGet,
   set: mockSet,
@@ -54,8 +54,15 @@ jest.unstable_mockModule("../lib/createLog.js", () => ({
 // Import the module to test after mocking
 const {hit} = await import("../hit.js");
 
+interface MockResponse {
+  status: jest.Mock;
+  setHeader: jest.Mock;
+  send: jest.Mock;
+  end: jest.Mock;
+}
+
 describe("hit function", () => {
-  let mockResponse: any;
+  let mockResponse: MockResponse;
   let mockRequest: Partial<Request>;
 
   beforeEach(() => {
@@ -219,7 +226,9 @@ describe("hit function", () => {
       // Type assertion needed: mockRequest is Partial<Request> but hit() expects Request
       await hit(mockRequest as Request, mockResponse);
 
-      const collectionCalls = mockCollection.mock.calls.map((call: any[]) => call[0]);
+      const collectionCalls = mockCollection.mock.calls.map(
+        (call: unknown[]) => call[0] as string
+      );
       expect(collectionCalls).toContain("counter-all-time");
     });
   });

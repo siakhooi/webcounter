@@ -87,8 +87,8 @@ describe("generateOutput", () => {
     });
 
     describe("invalid output type", () => {
-      const testInvalidOutputType = (outputType: string) => {
-        return () => getOutput(outputType, 42);
+      const testInvalidOutputType = (outputType: string | null | undefined) => {
+        return () => getOutput(outputType as string, 42);
       };
 
       test.each([
@@ -96,8 +96,8 @@ describe("generateOutput", () => {
         ["empty string", ""],
         ["xml", "xml"],
         ["uppercase", "TEXT"],
-        ["undefined", undefined as any],
-        ["null", null as any],
+        ["undefined", undefined],
+        ["null", null],
       ])("should throw error for %s output type", (_description, outputType) => {
         expect(testInvalidOutputType(outputType)).toThrow("Invalid output type");
       });
@@ -123,8 +123,8 @@ describe("generateOutput", () => {
     });
 
     describe("invalid content types", () => {
-      const testInvalidContentType = (outputType: string) => {
-        return () => getContentType(outputType);
+      const testInvalidContentType = (outputType: string | null | undefined) => {
+        return () => getContentType(outputType as string);
       };
 
       test.each([
@@ -132,8 +132,8 @@ describe("generateOutput", () => {
         ["empty string", ""],
         ["xml", "xml"],
         ["uppercase", "BADGE"],
-        ["undefined", undefined as any],
-        ["null", null as any],
+        ["undefined", undefined],
+        ["null", null],
       ])("should throw error for %s output type", (_description, outputType) => {
         expect(testInvalidContentType(outputType)).toThrow("Invalid output type");
       });

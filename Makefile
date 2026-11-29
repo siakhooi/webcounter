@@ -9,7 +9,7 @@ npm-lint:
 npm-build:
 	cd functions && npm run build
 npm-up:
-	cd functions && npm up
+	cd functions && npm update
 all: npm-install npm-lint npm-test npm-build
 
 build:
@@ -26,8 +26,6 @@ deploy-functions-only:
 
 npm-out:
 	cd functions && npm outdated
-npm-up:
-	cd functions && npm update
 commit:
 	.github/bin/git-commit-and-push.sh
 release:

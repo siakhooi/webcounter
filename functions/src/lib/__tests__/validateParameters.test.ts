@@ -5,9 +5,9 @@ describe("validateParameters", () => {
   describe("counterId validation", () => {
     test.each([
       ["empty string", ""],
-      ["undefined", undefined as any],
-      ["null", null as any],
-    ])("should return error when counterId is %s", (_description, counterId) => {
+      ["undefined", undefined],
+      ["null", null],
+    ] as const)("should return error when counterId is %s", (_description, counterId) => {
       const result = validateParameters(counterId, "text");
       expect(result).toEqual({
         status: false,
@@ -21,9 +21,9 @@ describe("validateParameters", () => {
     describe("not defined", () => {
       test.each([
         ["empty string", ""],
-        ["undefined", undefined as any],
-        ["null", null as any],
-      ])("should return error when outputType is %s", (_description, outputType) => {
+        ["undefined", undefined],
+        ["null", null],
+      ] as const)("should return error when outputType is %s", (_description, outputType) => {
         const result = validateParameters("counter123", outputType);
         expect(result).toEqual({
           status: false,
