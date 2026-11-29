@@ -1,12 +1,13 @@
 import {describe, test, expect, jest, beforeEach} from "@jest/globals";
 import type {Firestore} from "firebase-admin/firestore";
+import type {Request} from "firebase-functions/v2/https";
 import {createLog} from "../createLog.js";
 
 describe("createLog", () => {
   let mockFirestore: jest.Mocked<Firestore>;
-  let mockRequest: any;
-  let mockAdd: any;
-  let mockCollection: any;
+  let mockRequest: Partial<Request>;
+  let mockAdd: jest.Mock;
+  let mockCollection: jest.Mock;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -40,7 +41,7 @@ describe("createLog", () => {
         mockFirestore,
         counterId,
         currentTime,
-        mockRequest
+        mockRequest as Request
       );
 
       expect(result).toBe("log-id-123");
@@ -65,7 +66,7 @@ describe("createLog", () => {
         mockFirestore,
         "post-counter",
         currentTime,
-        mockRequest
+        mockRequest as Request
       );
 
       expect(result).toBe("log-id-456");
@@ -84,7 +85,7 @@ describe("createLog", () => {
           mockFirestore,
           counterId,
           currentTime,
-          mockRequest
+          mockRequest as Request
         );
 
         expect(result).toBe(`log-id-${counterId}`);
@@ -107,7 +108,7 @@ describe("createLog", () => {
         mockFirestore,
         "test-counter",
         Date.now(),
-        mockRequest
+        mockRequest as Request
       );
 
       const addArgs = mockAdd.mock.calls[0][0];
@@ -126,7 +127,7 @@ describe("createLog", () => {
         mockFirestore,
         "test-counter",
         Date.now(),
-        mockRequest
+        mockRequest as Request
       );
 
       const addArgs = mockAdd.mock.calls[0][0];
@@ -141,7 +142,7 @@ describe("createLog", () => {
         mockFirestore,
         "test-counter",
         Date.now(),
-        mockRequest
+        mockRequest as Request
       );
 
       const addArgs = mockAdd.mock.calls[0][0];
@@ -158,7 +159,7 @@ describe("createLog", () => {
         mockFirestore,
         "test-counter",
         Date.now(),
-        testRequest
+        testRequest as Request
       );
 
       const addArgs = mockAdd.mock.calls[mockAdd.mock.calls.length - 1][0];
@@ -174,7 +175,7 @@ describe("createLog", () => {
         mockFirestore,
         "test-counter",
         timestamp,
-        mockRequest
+        mockRequest as Request
       );
 
       const addArgs = mockAdd.mock.calls[0][0];
@@ -189,7 +190,7 @@ describe("createLog", () => {
           mockFirestore,
           "test-counter",
           timestamp,
-          mockRequest
+          mockRequest as Request
         );
 
         const addArgs = mockAdd.mock.calls[mockAdd.mock.calls.length - 1][0];
@@ -207,7 +208,7 @@ describe("createLog", () => {
         mockFirestore,
         counterId,
         Date.now(),
-        mockRequest
+        mockRequest as Request
       );
 
       expect(result).toBe("log-id");
@@ -222,7 +223,7 @@ describe("createLog", () => {
         mockFirestore,
         "test-counter",
         Date.now(),
-        mockRequest
+        mockRequest as Request
       );
 
       const addArgs = mockAdd.mock.calls[0][0];
@@ -236,7 +237,7 @@ describe("createLog", () => {
         mockFirestore,
         "test-counter",
         Date.now(),
-        mockRequest
+        mockRequest as Request
       );
 
       const addArgs = mockAdd.mock.calls[0][0];
@@ -252,7 +253,7 @@ describe("createLog", () => {
           mockFirestore,
           "test-counter",
           Date.now(),
-          mockRequest
+          mockRequest as Request
         );
 
         const addArgs = mockAdd.mock.calls[mockAdd.mock.calls.length - 1][0];
@@ -267,7 +268,7 @@ describe("createLog", () => {
         mockFirestore,
         "test-counter",
         Date.now(),
-        mockRequest
+        mockRequest as Request
       );
 
       expect(mockCollection).toHaveBeenCalledWith("counter-hit-logs");
@@ -279,7 +280,7 @@ describe("createLog", () => {
         mockFirestore,
         "test-counter",
         Date.now(),
-        mockRequest
+        mockRequest as Request
       );
 
       expect(mockAdd).toHaveBeenCalledTimes(1);
@@ -297,7 +298,7 @@ describe("createLog", () => {
         mockFirestore,
         "test-counter",
         Date.now(),
-        mockRequest
+        mockRequest as Request
       );
 
       expect(result).toBe(expectedId);
@@ -313,7 +314,7 @@ describe("createLog", () => {
           mockFirestore,
           "test-counter",
           Date.now(),
-          mockRequest
+          mockRequest as Request
         );
 
         expect(result).toBe(docId);
