@@ -20,7 +20,7 @@
   "main": "lib/index.js",
   "dependencies": {
     "badge-maker": "^6.0.0",
-    "firebase-admin": "^13.10.0",
+    "firebase-admin": "^14.5.1",
     "firebase-functions": "^7.4.0",
     "moment": "^2.31.0"
   },
